@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Model Explorer — Modern Historical Fantasy</title>
+<style>
+  :root { --ink:#221d16; --paper:#f7f1e5; --gold:#a67c2e; --deep:#1d2b26; --muted:#6b6257; --line:#ddd2bd; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--paper); color:var(--ink); font-family:Georgia,'Times New Roman',serif; line-height:1.65; }
+  header { background:var(--deep); color:#f3ead6; padding:44px 20px 32px; text-align:center; }
+  header h1 { font-size:clamp(28px,4vw,44px); font-weight:normal; margin:8px 0; }
+  header p { max-width:640px; margin:0 auto; color:#d8cdb6; font-style:italic; }
+  nav { background:#16211d; padding:10px 20px; text-align:center; position:sticky; top:0; z-index:5; }
+  nav a { color:#e8dcc2; text-decoration:none; margin:0 12px; font-size:14px; }
+  main { max-width:920px; margin:0 auto; padding:0 20px 80px; }
+  section { padding:40px 0 8px; border-bottom:1px solid var(--line); }
+  h2 { font-size:26px; font-weight:normal; }
+  h2::after { content:""; display:block; width:56px; height:2px; background:var(--gold); margin-top:10px; }
+  .lede { color:var(--muted); max-width:720px; }
+  .ask { display:flex; gap:10px; margin:18px 0 10px; flex-wrap:wrap; }
+  .ask select, .ask input { padding:11px 12px; border:1px solid var(--line); font:inherit; font-size:15px; background:#fff; }
+  .ask button { padding:11px 18px; background:var(--deep); color:#fff; border:0; font:inherit; cursor:pointer; }
+  .trace { background:#fff; border:1px solid var(--line); border-left:3px solid var(--gold); padding:16px 18px; margin:12px 0; }
+  .trace h3 { margin:0 0 6px; font-size:17px; }
+  .trace .step { font-size:14px; color:var(--muted); }
+  .trace .ans { margin-top:8px; }
+  table { width:100%; border-collapse:collapse; margin-top:16px; font-size:14px; background:#fff; }
+  th, td { border:1px solid var(--line); padding:10px 12px; text-align:left; vertical-align:top; }
+  th { background:var(--deep); color:#f3ead6; font-weight:normal; }
+  .check { background:#fff; border:1px solid var(--line); padding:18px 20px; margin-top:16px; }
+  .check li { margin:6px 0; }
+  .note { background:#fdf6df; border:1px solid #e8d9a8; padding:14px 18px; font-size:14px; margin-top:20px; }
+  footer { text-align:center; color:var(--muted); font-size:13px; padding:32px 20px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Model Explorer</h1>
+  <p>What is an AI model, and how does it "think"? Not by magic — by patterns, retrieval, and step-by-step reasoning you can watch. Try the three mini-models below on the same question, then compare the real ones.</p>
+</header>
+<nav><a href="index.html">← Project home</a><a href="story-logic.html">Story Logic Lab</a><a href="philosophy-logic.html">Philosophy Logic Lab</a></nav>
+<main>
+<section>
+  <h2>1. Three ways to answer one question</h2>
+  <p class="lede">Pick a question about this project. Three transparent mini-models answer it — and show their working. These are teaching simulations running in your browser, not real language models: the point is to see the reasoning, which a real model usually hides.</p>
+  <div class="ask">
+    <select id="qSel">
+      <option value="0">Why does Babel use translation as magic?</option>
+      <option value="1">What is low magic in Guy Gavriel Kay?</option>
+      <option value="2">How does the genre develop from 1990 to 2022?</option>
+    </select>
+    <button id="runBtn">Run all three models</button>
+  </div>
+  <div id="traces"></div>
+  <div class="note"><strong>What to notice:</strong> the rule-based model is fast and wrong when the question does not match its rules. The retrieval model is only as good as its archive — it cannot answer what is not in it. The chain-of-thought model is the most useful, and the most dangerous: its steps look like reasoning, but each step can still be wrong. Real language models combine all three ideas at a scale these toys do not: retrieval over a huge corpus, learned patterns instead of hand-written rules, and step-by-step generation that can drift.</div>
+</section>
+<section>
+  <h2>2. Real models, compared</h2>
+  <p class="lede">A student's map of the models that matter in late 2026. Capabilities change fast — treat this as a starting point, and check each model's own page before relying on it.</p>
+  <table>
+    <tr><th>Model</th><th>Maker / type</th><th>Known for</th><th>Free route for a student</th></tr>
+    <tr><td>GPT-5</td><td>OpenAI · proprietary</td><td>General reasoning, coding, and long tasks; the default many people compare against.</td><td>ChatGPT free tier; GitHub Copilot (free for verified students via the Student Pack).</td></tr>
+    <tr><td>Claude Sonnet 4.5</td><td>Anthropic · proprietary</td><td>Long-form writing, careful reasoning, and coding; often preferred for drafts that need a human voice.</td><td>Claude free tier.</td></tr>
+    <tr><td>Gemini 2.5 Pro</td><td>Google · proprietary</td><td>Very long context, multimodal work, and tight integration with Google tools.</td><td>Google AI Studio free tier; Gemini app.</td></tr>
+    <tr><td>Llama 4</td><td>Meta · open weights</td><td>Open weights you can download and run or fine-tune yourself; the route to understanding how a model is built.</td><td>Download via Hugging Face; free hosted demos.</td></tr>
+    <tr><td>DeepSeek R1</td><td>DeepSeek · open weights</td><td>Open reasoning model: it shows its chain of thought, which makes it a good study object for how reasoning models work.</td><td>Free chat; downloadable weights.</td></tr>
+    <tr><td>Workers AI (Llama etc.)</td><td>Cloudflare · hosted open models</td><td>Running a model on the edge, close to the user, with a simple API — the closest thing to "deploy my own AI" for free.</td><td>Cloudflare free tier, Workers AI.</td></tr>
+  </table>
+  <p class="lede" style="margin-top:12px">For this project, the interesting ones are the open ones: Llama and DeepSeek can be studied, and Workers AI can be deployed. A proprietary chatbot can answer questions; an open model can be taken apart.</p>
+</section>
+<section>
+  <h2>3. How to evaluate a model</h2>
+  <p class="lede">Before trusting any model — including the ones above — run it through this checklist on a question you already know the answer to.</p>
+  <div class="check">
+    <ol>
+      <li><strong>Accuracy:</strong> does it get facts you can check right? Test it on <i>Babel</i>'s publication date (23 August 2022) and its Nebula win.</li>
+      <li><strong>Reasoning trace:</strong> can it show its steps, or only its conclusion? A conclusion without steps cannot be checked.</li>
+      <li><strong>Hallucination:</strong> does it invent sources? Ask for a quotation and then check whether the book actually contains it.</li>
+      <li><strong>Grounding:</strong> does it answer from your archive, or from its training data? For this project, the archive is the authority.</li>
+      <li><strong>Cost and privacy:</strong> what does each question cost, and where does your text go? A student project should know both numbers.</li>
+      <li><strong>Failure mode:</strong> what does it do when it does not know? A good model says so; a bad one invents an answer smoothly.</li>
+    </ol>
+  </div>
+</section>
+</main>
+<footer>Modern Historical Fantasy in English · Model Explorer · Original writing CC BY 4.0 · <a href="index.html">Project home</a></footer>
+<script>
+const QS = [
+  {q:"Why does Babel use translation as magic?", rule:"Rule: question contains 'translation' → answer with the silver-working definition.", ret:"Retrieved: reviews/babel.md — silver-working captures the meaning lost between two near-identical words and turns it into power.", cot:["Step 1: The question asks for a reason, not a definition — why translation, of all things?","Step 2: In the novel, translation is the empire's core business: Babel exists to turn languages into power.","Step 3: So the magic literalises that: what is lost in translation becomes the fuel. The fantasy makes an invisible economic fact visible.","Step 4: Therefore the answer is about empire, not linguistics: Kuang chose translation because it is where language meets power."], ans:"Because translation is where language meets empire. Silver-working makes literal what the empire already does: mine other people's languages for power. The magic is the argument."},
+  {q:"What is low magic in Guy Gavriel Kay?", rule:"Rule: question contains 'low magic' → answer with the textbook definition.", ret:"Retrieved: books.csv + timeline.md — Kay's world is historically grounded with low magic; history does most of the work.", cot:["Step 1: 'Low magic' means magic that is rare, weak, or backgrounded — not the engine of the plot.","Step 2: In Tigana the magic is one sorcerer's act; in The Lions of Al-Rassan there is almost none.","Step 3: So the history — a Renaissance Italy, a Reconquista Spain — has to carry the story, and the magic only colours it.","Step 4: Contrast with Babel, where the magic is the engine. Kay and Kuang use the same genre to opposite ends."], ans:"Low magic is magic kept in the background so history can do the work. Kay's worlds are almost-real pasts with a little magic in them; the tragedy comes from the history, not the spells."},
+  {q:"How does the genre develop from 1990 to 2022?", rule:"Rule: question contains a date range → list the books in that range in order.", ret:"Retrieved: timeline.md — Kay (1990s) → Clarke (2004) → Novik (2006) → Chakraborty, Arden, Kuang (2017–2022).", cot:["Step 1: Split the range: 1990s, 2000s, 2010s–2020s.","Step 2: 1990s: Kay's analogue worlds — history with low magic.","Step 3: 2000s: Clarke mainstreams it, Novik makes it commercial — one fantastic change in a real war.","Step 4: 2017–2022: the centre moves — non-European histories, empire, language and translation become the subject."], ans:"From analogue pasts (Kay), to a mainstream literary form (Clarke) and a commercial one (Novik), to a wave that makes empire and language the subject itself (Chakraborty, Arden, Kuang). Magic gets louder about politics as the genre grows up."}
+];
+document.getElementById("runBtn").addEventListener("click", () => {
+  const d = QS[+document.getElementById("qSel").value];
+  document.getElementById("traces").innerHTML =
+    `<div class="trace"><h3>1 · Rule-based model</h3><div class="step">${d.rule}</div><div class="ans">${d.ans.split(".")[0]}.</div><div class="step">Verdict: fast, brittle. It answers the keyword, not the question.</div></div>` +
+    `<div class="trace"><h3>2 · Retrieval model</h3><div class="step">${d.ret}</div><div class="ans">${d.ans}</div><div class="step">Verdict: grounded, limited. It can only say what the archive already says.</div></div>` +
+    `<div class="trace"><h3>3 · Chain-of-thought model</h3>${d.cot.map(s=>`<div class="step">▸ ${s}</div>`).join("")}<div class="ans"><strong>Answer:</strong> ${d.ans}</div><div class="step">Verdict: the most useful — and the one whose steps you must check, one by one.</div></div>`;
+});
+</script>
+</body>
+</html>
