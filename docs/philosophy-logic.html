@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Philosophy Logic Lab — Modern Historical Fantasy</title>
+<style>
+  :root { --ink:#221d16; --paper:#f7f1e5; --gold:#a67c2e; --deep:#1d2b26; --muted:#6b6257; --line:#ddd2bd; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--paper); color:var(--ink); font-family:Georgia,'Times New Roman',serif; line-height:1.65; }
+  header { background:var(--deep); color:#f3ead6; padding:44px 20px 32px; text-align:center; }
+  header h1 { font-size:clamp(28px,4vw,44px); font-weight:normal; margin:8px 0; }
+  header p { max-width:640px; margin:0 auto; color:#d8cdb6; font-style:italic; }
+  nav { background:#16211d; padding:10px 20px; text-align:center; position:sticky; top:0; z-index:5; }
+  nav a { color:#e8dcc2; text-decoration:none; margin:0 12px; font-size:14px; }
+  main { max-width:920px; margin:0 auto; padding:0 20px 80px; }
+  section { padding:40px 0 8px; border-bottom:1px solid var(--line); }
+  h2 { font-size:26px; font-weight:normal; }
+  h2::after { content:""; display:block; width:56px; height:2px; background:var(--gold); margin-top:10px; }
+  .lede { color:var(--muted); max-width:720px; }
+  .toulmin { display:grid; grid-template-columns:repeat(auto-fill,minmax(240px,1fr)); gap:14px; margin-top:18px; }
+  .part { background:#fff; border:1px solid var(--line); border-top:3px solid var(--gold); padding:16px; cursor:pointer; }
+  .part h3 { margin:0 0 4px; font-size:16px; }
+  .part p { font-size:14px; margin:6px 0 0; }
+  .part .detail { display:none; font-size:14px; color:var(--muted); margin-top:8px; border-top:1px dashed var(--line); padding-top:8px; }
+  .part.open .detail { display:block; }
+  .quiz { background:#fff; border:1px solid var(--line); padding:18px 20px; margin-top:16px; }
+  .quiz button { display:block; width:100%; text-align:left; padding:10px 12px; margin:6px 0; border:1px solid var(--line); background:#fdfaf2; font:inherit; font-size:15px; cursor:pointer; }
+  .quiz button.correct { background:#dff0dd; border-color:#2e6b34; }
+  .quiz button.wrong { background:#fbe4de; border-color:#9a3b26; }
+  .quiz .fb { font-size:14px; color:var(--muted); margin-top:8px; }
+  .syl { background:#fff; border:1px solid var(--line); padding:18px 20px; margin-top:16px; }
+  .syl input { padding:9px 10px; border:1px solid var(--line); font:inherit; font-size:15px; width:180px; margin:4px; }
+  .syl button { padding:10px 16px; background:var(--deep); color:#fff; border:0; font:inherit; cursor:pointer; }
+  .syl .out { margin-top:12px; border-left:3px solid var(--gold); padding:8px 14px; background:#fdfaf2; }
+  .dial { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin-top:18px; }
+  .dial div { background:#fff; border:1px solid var(--line); padding:16px; }
+  .dial h3 { margin-top:0; }
+  @media (max-width:600px){ .dial{grid-template-columns:1fr;} }
+  .note { background:#fdf6df; border:1px solid #e8d9a8; padding:14px 18px; font-size:14px; margin-top:20px; }
+  footer { text-align:center; color:var(--muted); font-size:13px; padding:32px 20px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Philosophy Logic Lab</h1>
+  <p>Novels argue. They make claims, offer evidence, hide assumptions — and sometimes cheat. Here we take the arguments in <i>Babel</i> apart with the tools philosophers actually use.</p>
+</header>
+<nav><a href="index.html">← Project home</a><a href="story-logic.html">Story Logic Lab</a><a href="models.html">Model Explorer</a></nav>
+<main>
+<section>
+  <h2>1. Toulmin's model: "Violence is necessary"</h2>
+  <p class="lede">Stephen Toulmin, in <i>The Uses of Argument</i> (1958), argued that real arguments are not abstract syllogisms — they have six working parts: claim, grounds, warrant, backing, qualifier, and rebuttal. Click each part to see how <i>Babel</i>'s central argument is built.</p>
+  <div class="toulmin" id="toulmin"></div>
+  <div class="note"><strong>Why this matters:</strong> the argument's weak point is the warrant. "Systems that cannot be reformed must be destroyed" is a big, general rule, and the novel knows it — that is why Robin spends a whole book testing it, and why the ending is tragic rather than triumphant. A good argument, like a good novel, shows you its warrant and lets you doubt it.</div>
+</section>
+<section>
+  <h2>2. Syllogism builder</h2>
+  <p class="lede">The oldest logic machine: two premises, one conclusion. Fill in the terms and test whether the conclusion follows — validity is about the form, not whether you agree with it.</p>
+  <div class="syl">
+    <p>All <input id="sA" value="translators"> are <input id="sB" value="servants of empire">.<br>
+    <input id="sX" value="Robin"> is a <input id="sA2" value="translator">.<br>
+    Therefore <input id="sX2" value="Robin"> is a <input id="sB2" value="servant of empire">.</p>
+    <button id="sylBtn">Check validity</button>
+    <div class="out" id="sylOut">Try the default example, then change the terms — e.g. make the middle term different in the two premises and watch it break.</div>
+  </div>
+</section>
+<section>
+  <h2>3. Fallacy spotter</h2>
+  <p class="lede">Imperial arguments in <i>Babel</i> are full of bad reasoning presented as common sense. Read each argument and pick the fallacy.</p>
+  <div class="quiz" id="quiz"></div>
+</section>
+<section>
+  <h2>4. Dialectic: translation and empire</h2>
+  <p class="lede">Hegel's dialectic in three moves — thesis, antithesis, synthesis — is a way to think, not a proof. Applied to <i>Babel</i>:</p>
+  <div class="dial">
+    <div><h3>Thesis</h3><p>Translation is a neutral skill. Babel turns languages into progress: medicine, ships, knowledge for everyone.</p></div>
+    <div><h3>Antithesis</h3><p>Translation is theft. Babel mines other people's languages to power an empire that oppresses the people who speak them.</p></div>
+    <div><h3>Synthesis</h3><p>Translation is power, and power is never neutral. The question is not whether translation is good, but who controls it — and the novel's answer is that the people whose languages are mined must control it themselves, or destroy the machine.</p></div>
+  </div>
+  <p class="lede" style="margin-top:16px">Notice what the synthesis does not do: it does not split the difference. A real synthesis keeps the truth in both sides and drops what was false in each — here, that translation really does create things, and that it really does exploit people.</p>
+</section>
+</main>
+<footer>Modern Historical Fantasy in English · Philosophy Logic Lab · Original writing CC BY 4.0 · <a href="index.html">Project home</a></footer>
+<script>
+const TOULMIN = [
+  ["Claim","Violence is necessary: the tower must be destroyed.","What the argument is trying to prove. Robin's conclusion at the end of the novel."],
+  ["Grounds","Negotiation in Canton failed; Ramy died; the empire will go to war anyway.","The evidence. These are events in the novel, not opinions — you can point at them."],
+  ["Warrant","A system that cannot be reformed from within, and that harms people by its nature, must be destroyed rather than improved.","The bridge from grounds to claim. This is the part the novel spends 500 pages testing — is Babel really unreformable?"],
+  ["Backing","Babel's whole design serves empire: its funding, its recruitment, its silver. Reform would mean rebuilding it as something else entirely.","Support for the warrant itself. Why should we believe the general rule? Because of how the institution is built."],
+  ["Qualifier","Probably; as a last resort; after every other way has been tried.","How certain the claim is. Robin does not start here — he arrives here only when nothing else works."],
+  ["Rebuttal","Unless the tower can be turned to another use — unless its knowledge can be kept and its power taken away. Victoire's escape keeps that question open.","The counter-argument, acknowledged rather than hidden. The novel ends without settling it."]
+];
+document.getElementById("toulmin").innerHTML = TOULMIN.map(t =>
+  `<div class="part" onclick="this.classList.toggle('open')"><h3>${t[0]}</h3><p>${t[1]}</p><div class="detail">${t[2]}</div></div>`).join("");
+document.getElementById("sylBtn").addEventListener("click", () => {
+  const A=document.getElementById("sA").value.trim().toLowerCase(), B=document.getElementById("sB").value.trim().toLowerCase(),
+        X=document.getElementById("sX").value.trim().toLowerCase(), A2=document.getElementById("sA2").value.trim().toLowerCase(),
+        X2=document.getElementById("sX2").value.trim().toLowerCase(), B2=document.getElementById("sB2").value.trim().toLowerCase();
+  const out=document.getElementById("sylOut");
+  if(!A||!B||!X||!A2||!X2||!B2){ out.textContent="Fill in all six boxes first."; return; }
+  if(A!==A2){ out.innerHTML="<strong>Invalid.</strong> The middle term changes between the premises ("+A+" vs "+A2+"). The two premises are talking about different things, so nothing follows. This is the fallacy of four terms."; return; }
+  if(X!==X2){ out.innerHTML="<strong>Invalid.</strong> The subject changes between premise 2 and the conclusion ("+X+" vs "+X2+")."; return; }
+  if(B!==B2){ out.innerHTML="<strong>Invalid.</strong> The predicate changes between premise 1 and the conclusion ("+B+" vs "+B2+")."; return; }
+  out.innerHTML="<strong>Valid (Barbara).</strong> The form is correct: all "+A+" are "+B+"; "+X+" is a "+A+"; so "+X+" is a "+B+". Note: valid does not mean true — if the first premise is false, the conclusion can still be false. Logic checks the form; the novel checks the premises.";
+});
+const QUIZ = [
+  {q:"\"Babel has always served the empire, so it always will. No reform is possible.\"", opts:["Appeal to tradition","False dilemma","Slippery slope","Ad hominem"], a:1, fb:"False dilemma: it assumes the only options are 'keep Babel as it is' or 'destroy it', and rules out reform without arguing for it. Robin himself spends the novel testing whether that dilemma is real."},
+  {q:"\"Professor Lovell says silver-working is progress, and he is a great scholar, so it must be good.\"", opts:["Appeal to authority","Straw man","Begging the question","Hasty generalisation"], a:0, fb:"Appeal to authority: Lovell's expertise in translation does not settle whether the empire's use of it is just. Expertise in one thing is not expertise in everything."},
+  {q:"\"If we let one student question Babel, soon no one will respect any institution.\"", opts:["Slippery slope","False cause","Circular reasoning","Equivocation"], a:0, fb:"Slippery slope: it claims one step must lead to a disaster, without showing the steps in between. Questioning one institution is not the same as abandoning all of them."},
+  {q:"\"Either you are with the empire or you are a traitor. There is no middle ground.\"", opts:["False dilemma","Appeal to emotion","Red herring","No true Scotsman"], a:0, fb:"False dilemma again — and one the novel is built to expose. Robin, Ramy and Victoire spend the book living in the middle ground the empire says does not exist."}
+];
+let qi=0, score=0;
+function renderQuiz(){
+  const q=QUIZ[qi];
+  document.getElementById("quiz").innerHTML = `<p><strong>Question ${qi+1} of ${QUIZ.length} — score ${score}</strong></p><p>${q.q}</p>` +
+    q.opts.map((o,i)=>`<button data-i="${i}">${o}</button>`).join("") + `<div class="fb" id="qfb"></div>`;
+  document.querySelectorAll("#quiz button").forEach(b => b.addEventListener("click", () => {
+    const i=+b.dataset.i, fb=document.getElementById("qfb");
+    document.querySelectorAll("#quiz button").forEach(x=>x.disabled=true);
+    if(i===q.a){ b.classList.add("correct"); score++; fb.textContent="Correct. "+q.fb; }
+    else { b.classList.add("wrong"); fb.textContent="Not quite — the answer is "+q.opts[q.a]+". "+q.fb; }
+    const next=document.createElement("button"); next.textContent = qi+1<QUIZ.length ? "Next question →" : "See score";
+    next.style.marginTop="10px"; next.addEventListener("click", ()=>{ qi++; if(qi<QUIZ.length) renderQuiz(); else document.getElementById("quiz").innerHTML=`<p><strong>Done — you scored ${score} out of ${QUIZ.length}.</strong></p><p>Fallacies are not just exam topics: they are how power argues when it does not want to be questioned. Spotting them in a novel is practice for spotting them outside one.</p>`; });
+    document.getElementById("quiz").appendChild(next);
+  }));
+}
+renderQuiz();
+</script>
+</body>
+</html>
