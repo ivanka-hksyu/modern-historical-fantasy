@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Story Logic Lab — Modern Historical Fantasy</title>
+<style>
+  :root { --ink:#221d16; --paper:#f7f1e5; --gold:#a67c2e; --deep:#1d2b26; --muted:#6b6257; --line:#ddd2bd; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--paper); color:var(--ink); font-family:Georgia,'Times New Roman',serif; line-height:1.65; }
+  header { background:var(--deep); color:#f3ead6; padding:44px 20px 32px; text-align:center; }
+  header h1 { font-size:clamp(28px,4vw,44px); font-weight:normal; margin:8px 0; }
+  header p { max-width:640px; margin:0 auto; color:#d8cdb6; font-style:italic; }
+  nav { background:#16211d; padding:10px 20px; text-align:center; position:sticky; top:0; z-index:5; }
+  nav a { color:#e8dcc2; text-decoration:none; margin:0 12px; font-size:14px; }
+  main { max-width:920px; margin:0 auto; padding:0 20px 80px; }
+  section { padding:40px 0 8px; border-bottom:1px solid var(--line); }
+  h2 { font-size:26px; font-weight:normal; }
+  h2::after { content:""; display:block; width:56px; height:2px; background:var(--gold); margin-top:10px; }
+  .lede { color:var(--muted); max-width:720px; }
+  .stage { display:flex; gap:16px; padding:12px 0; border-top:1px solid var(--line); }
+  .stage .n { flex:0 0 34px; font-weight:bold; color:var(--gold); font-size:20px; }
+  .stage .body { flex:1; }
+  .stage .babel { font-size:14px; color:var(--muted); font-style:italic; }
+  .fit.ok { color:#2e6b34; } .fit.break { color:#9a3b26; font-weight:bold; }
+  .chain { background:#fff; border:1px solid var(--line); padding:18px 20px; margin-top:16px; }
+  .chain button { padding:8px 13px; margin:4px 6px 4px 0; border:1px solid var(--gold); background:#fff; font:inherit; font-size:14px; cursor:pointer; }
+  .chain button.active { background:var(--gold); color:#fff; }
+  .chain .out { margin-top:12px; border-left:3px solid var(--gold); padding:8px 14px; background:#fdfaf2; }
+  .note { background:#fdf6df; border:1px solid #e8d9a8; padding:14px 18px; font-size:14px; margin-top:20px; }
+  footer { text-align:center; color:var(--muted); font-size:13px; padding:32px 20px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Story Logic Lab</h1>
+  <p>Stories run on logic: a cause must produce an effect, a choice must cost something, a pattern must hold — or break on purpose. Here we test that logic on the books in this project.</p>
+</header>
+<nav><a href="index.html">← Project home</a><a href="philosophy-logic.html">Philosophy Logic Lab</a><a href="models.html">Model Explorer</a></nav>
+<main>
+<section>
+  <h2>1. The Hero's Journey, tested on <i>Babel</i></h2>
+  <p class="lede">Joseph Campbell described the monomyth in <i>The Hero with a Thousand Faces</i> (1949); Christopher Vogler condensed it into the 12 stages most writers use today. The list below maps Robin Swift's story stage by stage — and where it refuses to fit. The breaks are the interesting part.</p>
+  <div id="stages"></div>
+  <div class="note"><strong>Finding:</strong> <i>Babel</i> follows the journey for 11 of 12 stages, then breaks the last one. Robin does not return with an elixir — he destroys the tower with himself inside, and Victoire escapes alone. Campbell's pattern promises that the hero comes home transformed and helps others. Kuang's answer is that some systems cannot be reformed from inside, so there is no elixir to bring home. A story model is useful precisely when it fails: the failure tells you what the novel is arguing.</div>
+</section>
+<section>
+  <h2>2. Cause → effect chains</h2>
+  <p class="lede">Story logic is causal logic. Pick a cause in <i>Babel</i>'s world and follow the chain. Each step is a claim you can check against the novel.</p>
+  <div class="chain">
+    <div id="causes"></div>
+    <div class="out" id="chainOut">Pick a cause above.</div>
+  </div>
+</section>
+<section>
+  <h2>3. Propp's functions, in miniature</h2>
+  <p class="lede">Vladimir Propp, studying Russian folktales in 1928, found 31 recurring functions — the jobs a story needs done, whoever does them. Seven of them run <i>Babel</i>:</p>
+  <div id="propp"></div>
+  <p class="lede" style="margin-top:16px">The point of Propp is not that every story is the same. It is that you can compare stories by their functions instead of their costumes: <i>Tigana</i> and <i>Babel</i> both have a villainy, a struggle and a difficult task — but in one the task is remembering a name, in the other it is destroying a tower. Same function, opposite politics.</p>
+</section>
+</main>
+<footer>Modern Historical Fantasy in English · Story Logic Lab · Original writing CC BY 4.0 · <a href="index.html">Project home</a></footer>
+<script>
+const STAGES = [
+  ["Ordinary World","Robin, an orphan in Canton, survives cholera; his old life is about to end.","Fits — the world is small, poor, and doomed."],
+  ["Call to Adventure","Professor Lovell takes him to London and trains him for Babel.","Fits — the call is also a rescue, and a purchase."],
+  ["Refusal of the Call","Robin hesitates: he loves his new life and fears losing it.","Fits — and it lasts most of the novel, not one scene."],
+  ["Meeting the Mentor","Lovell, then Griffin — two mentors, pulling opposite ways.","Breaks, slightly — the mentor is split in two."],
+  ["Crossing the Threshold","Robin enters Babel, Oxford's Royal Institute of Translation.","Fits — the tower is the threshold, and it is beautiful."],
+  ["Tests, Allies, Enemies","Examinations, the cohort — Ramy, Victoire, Letty — and the Hermes Society.","Fits — the tests are academic, which is the point."],
+  ["Approach to the Inmost Cave","The trip to Canton: Robin must translate for the empire against his own people.","Fits — the cave is his homeland, not a dungeon."],
+  ["The Ordeal","Canton: negotiation fails, Ramy dies, the war becomes inevitable.","Fits — the ordeal is political, not a monster."],
+  ["Reward","Robin understands, at last, how Babel really works.","Breaks — the reward is knowledge, not a sword."],
+  ["The Road Back","Back in Oxford, the cohort decides what to do with what they know.","Fits — the return is a decision, not a journey."],
+  ["Resurrection","Robin chooses destruction: the tower must fall, with him inside.","Fits — and it is final. There is no coming back from it."],
+  ["Return with the Elixir","There is no return. Victoire escapes alone; the empire is crippled, not healed.","BREAKS — the pattern's promise is refused."]
+];
+document.getElementById("stages").innerHTML = STAGES.map((s,i) =>
+  `<div class="stage"><div class="n">${i+1}</div><div class="body"><strong>${s[0]}</strong><div class="babel">${s[1]}</div><div class="fit ${s[2].startsWith("BREAKS")?"break":"ok"}">${s[2]}</div></div></div>`).join("");
+const CHAINS = [
+  ["Britain needs silver","Britain needs silver to stay powerful → Babel must find new match-pairs → it recruits students from the colonies → those students learn how the empire works → some of them turn against it. The empire's strength creates its own opposition."],
+  ["Translation loses meaning","Every translation loses something → silver-working captures that loss → the loss is worth money → languages become a resource to mine → the people who speak them become a resource too."],
+  ["Robin is taken from Canton","A boy is saved by silver and renamed → he is educated into the empire → he is offered a comfortable future → the price is helping the machine that took him → refusing means giving up everything he was given."],
+  ["Negotiation fails in Canton","The Qing refuse opium and free trade → Britain cannot get what it wants by talking → the translators' work becomes war work → Robin sees there is no middle way left."],
+  ["The tower is destroyed","The resonance rods are removed → silver stops working across Britain → the empire's power collapses at once → the future is uncertain, and that uncertainty is the point: no one knows what replaces it."]
+];
+document.getElementById("causes").innerHTML = CHAINS.map((c,i)=>`<button data-i="${i}">${c[0]}</button>`).join("");
+document.querySelectorAll("#causes button").forEach(b => b.addEventListener("click", () => {
+  document.querySelectorAll("#causes button").forEach(x=>x.classList.remove("active")); b.classList.add("active");
+  document.getElementById("chainOut").textContent = CHAINS[+b.dataset.i][1];
+}));
+const PROPP = [
+  ["Villainy","The empire harms Robin's people — opium, unequal trade, the theft of languages."],
+  ["Departure","Robin leaves Canton for London, then for Oxford."],
+  ["Donor","Lovell gives him an education; Griffin gives him a cause."],
+  ["Difficult task","Master translation, and then decide what translation is for."],
+  ["Struggle","Robin against Babel — and against his own desire for a comfortable life."],
+  ["Victory — reversed","The tower falls, but the victory costs Robin his life. Propp's victory is usually survival; here it is sacrifice."],
+  ["Return — refused","Victoire escapes, but there is no homecoming. The story ends in flight, not return."]
+];
+document.getElementById("propp").innerHTML = PROPP.map(p =>
+  `<div class="stage"><div class="body"><strong>${p[0]}</strong><div class="babel">${p[1]}</div></div></div>`).join("");
+</script>
+</body>
+</html>
