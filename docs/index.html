@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modern Historical Fantasy — A Research Project</title>
+<meta name="description" content="A research project on modern English-language historical fantasy novels: a book dataset, structured reviews, a development timeline, a Silver-Working Lab and Ask the Archive.">
+<style>
+:root{--ink:#1f2430;--muted:#5a6273;--accent:#8a6d2b;--silver:#c9ccd4;--paper:#fdfcf8;--card:#fff;--line:#e3e0d6}
+*{box-sizing:border-box}body{margin:0;font-family:Georgia,'Times New Roman',serif;color:var(--ink);background:var(--paper);line-height:1.6}
+header{background:#1f2430;color:#fff;padding:2.5rem 1.25rem 2rem}header .wrap,main,footer .wrap{max-width:960px;margin:0 auto}
+h1{font-size:2.1rem;line-height:1.2;margin:.2rem 0}.sub{color:#d8d3c3;max-width:720px}
+nav{margin-top:1.25rem}nav a{color:#f3e9c8;margin-right:1rem;text-decoration:none;border-bottom:1px solid #8a6d2b}
+main{padding:1rem 1.25rem 3rem}section{margin:2.5rem 0}h2{border-bottom:2px solid var(--accent);padding-bottom:.35rem}h3{margin:.4rem 0}
+.muted{color:var(--muted)}.pill{display:inline-block;background:#efe9d6;border:1px solid var(--accent);border-radius:999px;padding:.1rem .6rem;font-size:.85rem;margin:.15rem .2rem .15rem 0}
+.controls{display:flex;flex-wrap:wrap;gap:.75rem;margin:1rem 0}input,select,button,textarea{font:inherit;padding:.55rem .7rem;border:1px solid #b9b4a4;border-radius:6px;background:#fff}button{background:#1f2430;color:#fff;cursor:pointer}button:hover{background:#34405e}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:1rem}.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:1rem}
+.card .year{color:var(--muted);font-size:.9rem}.card .status{font-weight:bold}
+.timeline{list-style:none;padding:0}.timeline li{border-left:3px solid var(--accent);padding:.25rem 0 .9rem 1rem;margin-left:.4rem}.timeline b{display:block}
+.pairs{display:flex;flex-wrap:wrap;gap:.6rem}.pair{border:1px solid var(--accent);background:#fff;border-radius:8px;padding:.7rem .9rem;cursor:pointer}.pair[aria-pressed="true"]{background:#1f2430;color:#fff}
+.labbox,.archivebox,.review{background:#fff;border:1px solid var(--line);border-radius:10px;padding:1.1rem;margin-top:1rem}
+.labbox h3,.archivebox h3{margin-top:0}.result{border-top:1px solid var(--line);padding-top:.8rem;margin-top:.8rem}
+footer{background:#1f2430;color:#d8d3c3;padding:1.5rem 1.25rem}footer a{color:#f3e9c8}
+@media(max-width:600px){h1{font-size:1.6rem}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<p class="pill" style="background:transparent;color:#f3e9c8">Hong Kong Shue Yan University &middot; English Literature</p>
+<h1>Modern Historical Fantasy &mdash; A Research Project</h1>
+<p class="sub">How do modern English-language novels use fantasy to rewrite history &mdash; and what does the fantasy change about how history is told?</p>
+<nav><a href="#explorer">Book explorer</a><a href="#timeline">Timeline</a><a href="#lab">Silver-Working Lab</a><a href="#archive">Ask the Archive</a><a href="#babel">Babel review</a></nav>
+</div></header>
+<main>
+<section id="about"><h2>About the project</h2>
+<p>A research project by an English Literature undergraduate at Hong Kong Shue Yan University, using GitHub to learn version control, organise university writing, and build a personal portfolio.</p>
+<p><strong>What this project is:</strong> a structured dataset of modern historical fantasy novels (<code>books.csv</code>); one structured review per book (<code>reviews/</code>), in English, 800&ndash;1200 words each; a timeline of the genre&rsquo;s development (<code>timeline.md</code>); and short thematic essays (<code>themes/</code>).</p>
+<p><strong>What this project is not:</strong> it does not reproduce copyrighted novels. Only metadata, short quotations for criticism, summaries, and analysis are included, with full citations. It is learning / personal portfolio work, not a commercial product.</p>
+<p><strong>Method.</strong> Each review follows the same template (<code>reviews/TEMPLATE.md</code>): (1) what history is being used, and how faithfully? (2) what does the fantasy mechanism do to that history? (3) narrative voice, language, and structure; (4) where the book sits in the genre&rsquo;s development.</p>
+<p class="muted">This page is a self-contained front end &mdash; no build step, no external dependencies, no keys. The full dataset and reviews live in the repository.</p>
+</section>
+
+<section id="explorer"><h2>Book explorer</h2>
+<p>Search and filter the 8-book dataset by era. Data: <code>books.csv</code>.</p>
+<div class="controls">
+<label>Search <input id="q" type="search" placeholder="Title, author, setting or mechanism&hellip;" aria-label="Search books"></label>
+<label>Era <select id="era" aria-label="Filter by era"><option value="all">All eras</option><option value="Medieval">Medieval</option><option value="Renaissance">Renaissance</option><option value="18th century">18th century</option><option value="Napoleonic">Napoleonic era</option><option value="1830s">1830s</option><option value="20th century">20th century</option></select></label>
+</div>
+<p id="count" class="muted" aria-live="polite"></p>
+<div class="grid" id="bookGrid"></div>
+</section>
+
+<section id="timeline"><h2>Development timeline</h2>
+<p>From <code>timeline.md</code> &mdash; six stages in the genre&rsquo;s development. Click a stage to read it in full below the list.</p>
+<ol class="timeline" id="timelineList">
+<li><b>19th century</b>Historical romance and legend set the pattern &mdash; history as atmosphere and adventure.</li>
+<li><b>Mid 20th century</b>Tolkien&rsquo;s influence separates secondary-world fantasy from history-based fantasy.</li>
+<li><b>1990s</b>Guy Gavriel Kay shows a third way &mdash; a historically grounded world with low magic, where the history itself does most of the work.</li>
+<li><b>2004</b>Susanna Clarke&rsquo;s <i>Jonathan Strange &amp; Mr Norrell</i> brings historical fantasy into the literary mainstream, set in the Napoleonic Wars.</li>
+<li><b>2006 onwards</b>Naomi Novik and others make the subgenre commercial &mdash; one clear fantastic change (dragons, magic) inside a recognisable historical war.</li>
+<li><b>2017&ndash;2022</b>A new wave centres non-European histories and the politics of empire, language, and translation &mdash; Chakraborty, Arden, and R. F. Kuang&rsquo;s <i>The Poppy War</i> (2018) and <i>Babel</i> (2022).</li>
+</ol>
+<p class="muted">To be expanded book by book as reviews are written.</p>
+</section>
+
+<section id="lab"><h2>Silver-Working Lab</h2>
+<p>In <i>Babel</i>, silver-working is the one fantastic invention, and it is an invention about language. A silver bar is engraved with a pair of words from two languages that mean almost the same thing but not quite &mdash; a &ldquo;match-pair&rdquo;. The gap between the two meanings, the thing that is lost in translation, is captured and turned into power: faster ships, stronger weapons, better medicine, a whole industrial revolution paid for in silver.</p>
+<p>Choose one of the six curated match-pairs below to see what is lost &mdash; and what that loss could power in the demo.</p>
+<div class="pairs" id="pairs" role="group" aria-label="Match-pairs"></div>
+<div class="labbox" id="labResult" aria-live="polite"><h3>Try a match-pair</h3><p>Select a pair above. In the novel, the people who can find the gap &mdash; mostly students brought in from the colonies, like Robin Swift from Canton, Ramy from Calcutta and Victoire from Haiti &mdash; are the empire&rsquo;s most valuable resource and its most exploited one.</p></div>
+<p class="muted">Demo only: the effects below are illustrative readings of the gap between the two words, not quotations from the novel.</p>
+</section>
+
+<section id="archive"><h2>Ask the Archive</h2>
+<p>An on-device retrieval demo: it answers questions only from this project&rsquo;s own reviews, timeline, and book notes &mdash; the 8 entries below. Nothing leaves your browser. This is the prototype for a hosted AI service.</p>
+<div class="controls"><label style="flex:1;min-width:260px">Your question <input id="aq" type="search" style="width:100%" placeholder="e.g. dragons, empire, translation, Napoleonic Wars&hellip;" aria-label="Ask the Archive"></label><button id="askBtn" type="button">Ask</button></div>
+<p class="muted">Try: <button type="button" class="try" data-q="translation">translation</button> <button type="button" class="try" data-q="dragons">dragons</button> <button type="button" class="try" data-q="empire">empire</button> <button type="button" class="try" data-q="Napoleonic Wars">Napoleonic Wars</button> <button type="button" class="try" data-q="Babel">Babel</button></p>
+<div class="archivebox" id="archiveResult" aria-live="polite"><h3>Ask about the archive</h3><p>Type a question or a keyword above, for example &ldquo;Which books are set in the Napoleonic Wars?&rdquo; or &ldquo;What is silver-working?&rdquo;</p></div>
+</section>
+
+<section id="babel"><h2>Featured review: R. F. Kuang, <i>Babel</i> (2022)</h2>
+<div class="review">
+<p><strong>Full title:</strong> <i>Babel: Or the Necessity of Violence: An Arcane History of the Oxford Translators&rsquo; Revolution</i><br><strong>Publisher:</strong> Harper Voyager, 23 August 2022<br><strong>Setting:</strong> Oxford and Canton, 1828&ndash;1840, in an alternative 1830s Britain<br><strong>Awards:</strong> Nebula Award for Best Novel (2022); Blackwell&rsquo;s Book of the Year for Fiction (2022); <i>New York Times</i> bestseller</p>
+<h3>1. The history</h3>
+<p>The novel is built on a real historical hinge: the run-up to the First Opium War (1839&ndash;1842). Britain wanted to force open the Chinese market for opium and free trade; the Qing government refused. Kuang keeps that conflict, those dates, and the shape of the imperial argument, and changes only one thing: the source of British power. Oxford&rsquo;s Royal Institute of Translation &mdash; the tower everyone calls Babel &mdash; is the centre of a technology that has made Britain, in Kuang&rsquo;s phrase, unparalleled in power. The students there are not studying a dead past; they are being trained for the empire&rsquo;s present business, and the novel&rsquo;s second half takes them to Canton as translators in the very negotiations that, in real history, led to war.</p>
+<h3>2. The fantasy mechanism</h3>
+<p>Silver-working is the one fantastic invention, and it is an invention about language. A silver bar engraved with a match-pair captures what is lost in translation and turns it into power. The elegance of the device is that it makes translation literal: in ordinary life, translation is invisible labour &mdash; someone carries meaning across a border and nobody notices the work, or the loss. In <i>Babel</i>, that loss has a price and a use. Where Guy Gavriel Kay&rsquo;s magic is low and atmospheric and history does most of the work, here the magic <i>is</i> the history&rsquo;s explanation: Britain could dominate the world because it learned to mine other people&rsquo;s languages. The fantasy does not decorate the empire; it indicts it.</p>
+<h3>3. Voice, language, and structure</h3>
+<p>The book is structured as a dark-academia novel &mdash; a cohort of four students, a tower, lectures, examinations, friendships that curdle &mdash; but the academic setting is doing serious argumentative work. Robin&rsquo;s education is genuinely pleasurable to read about: etymologies, Latin and Greek, the joy of finding exactly the right word. Kuang, who studied at Oxford herself, writes that pleasure from the inside, which is why its corruption lands so hard. Robin, an orphan from Canton taken to London by Professor Lovell after cholera kills his family, is offered everything &mdash; a career, a home, a future &mdash; on condition that he help the machine that took him. His half-brother Griffin, who recruits him into the underground Hermes Society, offers the opposite: sabotage, theft, resistance, and the loss of everything Babel promised. The book&rsquo;s one structural risk is its footnotes and lecture passages: Kuang explains a great deal, and at times the explanation slows the story. But for a reader interested in how the genre works, that explicitness is a gift: <i>Babel</i> is one of the few historical fantasies that shows its own machinery.</p>
+<h3>4. Place in the genre</h3>
+<p><i>Babel</i> belongs to the newest wave in this project&rsquo;s timeline: the 2017&ndash;2022 turn towards non-European histories and towards empire, language, and translation as the subject of fantasy itself. Where Susanna Clarke&rsquo;s <i>Jonathan Strange &amp; Mr Norrell</i> (2004) used magic to recover an English national past, and Naomi Novik&rsquo;s <i>Temeraire</i> (2006) used one fantastic change to re-stage the Napoleonic Wars, Kuang uses fantasy to ask who pays for empire and who gets to tell its story. It also changes what counts as &ldquo;historical&rdquo; in historical fantasy: here history is not only kings and battles, it is trade policy, translation, and the university.</p>
+<h3>Verdict</h3>
+<p><i>Babel</i> is the right book to start this project with, because it states the project&rsquo;s question more clearly than any other book on the list: when a novel adds magic to history, what does the magic let the writer say that history alone would not? Here the answer is unusually sharp &mdash; magic makes visible the labour and the theft that empire normally hides. The book is not perfect: it lectures, and its ending is deliberately bleak. But as an argument about how fantasy can rewrite history, it is the strongest in the field, and the standard against which the other reviews in this project will be measured.</p>
+<p class="muted">Sources: Kuang, R. F. <i>Babel: Or the Necessity of Violence</i>. Harper Voyager, 2022. University College, Oxford, &ldquo;Babel wins Nebula Novel of the Year&rdquo;, 6 June 2023. Full review: <code>reviews/babel.md</code>.</p>
+</div>
+</section>
+</main>
+<footer><div class="wrap"><p>Modern Historical Fantasy &mdash; a research project by ivanka-hksyu. Repository: <a href="https://github.com/ivanka-hksyu/modern-historical-fantasy">github.com/ivanka-hksyu/modern-historical-fantasy</a> &middot; Dataset: <code>books.csv</code> &middot; Timeline: <code>timeline.md</code> &middot; Review: <code>reviews/babel.md</code></p><p class="muted" style="color:#b9b4a4">Only metadata, short quotations for criticism, summaries, and analysis are included, with full citations. No copyrighted novels are reproduced.</p></div></footer>
+<script>
+const BOOKS=[
+{title:"Jonathan Strange & Mr Norrell",author:"Susanna Clarke",year:2004,setting:"Napoleonic Wars England",mechanism:"English magic returns after centuries",era:"Napoleonic",status:"planned"},
+{title:"Tigana",author:"Guy Gavriel Kay",year:1990,setting:"Renaissance Italy analogue",mechanism:"A sorcerer erases a nation's name and memory",era:"Renaissance",status:"planned"},
+{title:"The Lions of Al-Rassan",author:"Guy Gavriel Kay",year:1995,setting:"Reconquista Spain analogue",mechanism:"Low magic in a historically grounded world",era:"Medieval",status:"planned"},
+{title:"Temeraire",author:"Naomi Novik",year:2006,setting:"Napoleonic Wars",mechanism:"Dragons as aerial warfare",era:"Napoleonic",status:"planned"},
+{title:"The Bear and the Nightingale",author:"Katherine Arden",year:2017,setting:"Medieval Rus",mechanism:"Folk spirits and winter magic",era:"Medieval",status:"planned"},
+{title:"The City of Brass",author:"S. A. Chakraborty",year:2017,setting:"18th-century Middle East analogue",mechanism:"Djinn city of Daevabad",era:"18th century",status:"planned"},
+{title:"The Poppy War",author:"R. F. Kuang",year:2018,setting:"Second Sino-Japanese War analogue",mechanism:"Shamanic gods and military fantasy",era:"20th century",status:"planned"},
+{title:"Babel",author:"R. F. Kuang",year:2022,setting:"1830s Oxford",mechanism:"Silver-working powered by translation",era:"1830s",status:"review done"}
+];
+const grid=document.getElementById('bookGrid'),q=document.getElementById('q'),era=document.getElementById('era'),count=document.getElementById('count');
+function renderBooks(){const term=q.value.trim().toLowerCase(),e=era.value;const list=BOOKS.filter(b=>(e==='all'||b.era===e)&&(!term||(b.title+' '+b.author+' '+b.setting+' '+b.mechanism).toLowerCase().includes(term)));count.textContent=list.length+' of '+BOOKS.length+' books shown.';grid.innerHTML=list.length?list.map(b=>'<article class="card"><h3>'+b.title+'</h3><p class="year">'+b.author+' &middot; '+b.year+'</p><p><span class="pill">'+b.era+'</span> <span class="pill">'+b.status+'</span></p><p><strong>Setting:</strong> '+b.setting+'</p><p><strong>Fantasy mechanism:</strong> '+b.mechanism+'</p></article>').join(''):'<p>No books match that search. Try another word, or choose &ldquo;All eras&rdquo;.</p>';}
+q.addEventListener('input',renderBooks);era.addEventListener('change',renderBooks);renderBooks();
+const PAIRS=[
+{en:"translate",zh:"\u7ffb\u8bd1",gap:"English \u2018translate\u2019 stresses carrying meaning across a border; Chinese \u7ffb (to turn over) stresses turning a text over to see its other side.",effect:"Captured loss: the labour of carrying meaning across. In the demo, the bar steadies a ship\u2019s compass and sharpens its charts \u2014 translation as navigation."},
+{en:"silver",zh:"\u94f6",gap:"English \u2018silver\u2019 names a metal and a colour; Chinese \u94f6 carries the sense of a precious, worked material, silver as craft and currency.",effect:"Captured loss: value hidden in the metal itself. In the demo, the bar brightens a lamp and holds its light longer \u2014 stored value, released as light."},
+{en:"empire",zh:"\u5e1d\u56fd",gap:"English \u2018empire\u2019 stresses rule over many peoples; Chinese \u5e1d\u56fd stresses the emperor and the state that bears his name.",effect:"Captured loss: the distance between ruling and belonging. In the demo, the bar strengthens a tower\u2019s foundations \u2014 power built on other people\u2019s words."},
+{en:"history",zh:"\u5386\u53f2",gap:"English \u2018history\u2019 can mean both the past and the story told about it; Chinese \u5386\u53f2 stresses what has passed through time and been recorded.",effect:"Captured loss: the gap between what happened and what is told. In the demo, the bar makes a faded inscription legible again \u2014 the archive, briefly, speaking back."},
+{en:"magic",zh:"\u9b54\u6cd5",gap:"English \u2018magic\u2019 suggests wonder and trickery; Chinese \u9b54\u6cd5 (demon-art / method) suggests a technique, a craft with rules.",effect:"Captured loss: the wonder that a technique hides. In the demo, the bar lets a locked mechanism turn \u2014 a method, not a miracle."},
+{en:"home",zh:"\u5bb6",gap:"English \u2018home\u2019 stresses a place and a feeling of belonging; Chinese \u5bb6 stresses the household and the people in it.",effect:"Captured loss: belonging that a place alone cannot give. In the demo, the bar warms a cold room \u2014 the feeling of home, borrowed from the word for it."}
+];
+const pairsEl=document.getElementById('pairs'),lab=document.getElementById('labResult');
+PAIRS.forEach((p,i)=>{const b=document.createElement('button');b.type='button';b.className='pair';b.setAttribute('aria-pressed','false');b.textContent=p.en+' \u00b7 '+p.zh;b.addEventListener('click',()=>{document.querySelectorAll('.pair').forEach(x=>x.setAttribute('aria-pressed','false'));b.setAttribute('aria-pressed','true');lab.innerHTML='<h3>'+p.en+' \u00b7 '+p.zh+'</h3><p><strong>What is lost in translation:</strong> '+p.gap+'</p><p><strong>What the silver captures:</strong> '+p.effect+'</p><p class="muted">Match-pair '+(i+1)+' of 6. In Babel, every such gap is also a question about who does the translating \u2014 and who profits from it.</p>';});pairsEl.appendChild(b);});
+const ARCHIVE=[
+{title:"Babel \u2014 R. F. Kuang (2022)",text:"1830s Oxford. Silver-working powered by translation. Full review in reviews/babel.md: the First Opium War (1839-1842), the Royal Institute of Translation, Robin Swift from Canton, Ramy from Calcutta, Victoire from Haiti, Professor Lovell, the Hermes Society, and the necessity of violence. Empire, language and translation are the subject of fantasy itself."},
+{title:"Jonathan Strange & Mr Norrell \u2014 Susanna Clarke (2004)",text:"Napoleonic Wars England. English magic returns after centuries. Brought historical fantasy into the literary mainstream in 2004; magic recovers an English national past."},
+{title:"Temeraire \u2014 Naomi Novik (2006)",text:"Napoleonic Wars. Dragons as aerial warfare. From 2006 onwards, one clear fantastic change (dragons, magic) inside a recognisable historical war made the subgenre commercial."},
+{title:"Tigana \u2014 Guy Gavriel Kay (1990)",text:"Renaissance Italy analogue. A sorcerer erases a nation's name and memory. In the 1990s Kay showed a third way: a historically grounded world with low magic, where history itself does most of the work."},
+{title:"The Lions of Al-Rassan \u2014 Guy Gavriel Kay (1995)",text:"Reconquista Spain analogue. Low magic in a historically grounded world. History does most of the work; magic is low and atmospheric."},
+{title:"The Bear and the Nightingale \u2014 Katherine Arden (2017)",text:"Medieval Rus. Folk spirits and winter magic. Part of the 2017-2022 new wave centring non-European histories."},
+{title:"The City of Brass \u2014 S. A. Chakraborty (2017)",text:"18th-century Middle East analogue. Djinn city of Daevabad. Part of the 2017-2022 new wave centring non-European histories and the politics of empire."},
+{title:"The Poppy War \u2014 R. F. Kuang (2018)",text:"Second Sino-Japanese War analogue. Shamanic gods and military fantasy. Part of the 2017-2022 new wave; Kuang's earlier novel before Babel (2022)."}
+];
+const aq=document.getElementById('aq'),ar=document.getElementById('archiveResult');
+function ask(){const query=aq.value.trim();if(!query){ar.innerHTML='<h3>Ask about the archive</h3><p>Please type a question or keyword first.</p>';return;}const words=query.toLowerCase().split(/[^a-z0-9\u4e00-\u9fff]+/).filter(Boolean);const scored=ARCHIVE.map(a=>{const t=(a.title+' '+a.text).toLowerCase();let s=0;words.forEach(w=>{if(t.includes(w))s++;});return{...a,s};}).filter(a=>a.s>0).sort((x,y)=>y.s-x.s);ar.innerHTML=scored.length?'<h3>From the archive: \u201c'+query.replace(/</g,'&lt;')+'\u201d</h3>'+scored.map(a=>'<div class="result"><h3>'+a.title+'</h3><p>'+a.text+'</p></div>').join('')+'<p class="muted">'+scored.length+' of 8 archive entries matched. This demo searches only the project\u2019s own reviews, timeline and book notes; it does not use an external service.</p>':'<h3>No match in the archive</h3><p>Nothing in the project\u2019s reviews, timeline or book notes matches \u201c'+query.replace(/</g,'&lt;')+'\u201d yet. Try \u201ctranslation\u201d, \u201cdragons\u201d, \u201cempire\u201d, \u201cNapoleonic Wars\u201d or a book title.</p>';}
+document.getElementById('askBtn').addEventListener('click',ask);aq.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();ask();}});document.querySelectorAll('.try').forEach(b=>b.addEventListener('click',()=>{aq.value=b.dataset.q;ask();}));
+</script>
+</body>
+</html>
